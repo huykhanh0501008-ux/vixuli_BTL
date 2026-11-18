@@ -19,6 +19,8 @@ static uint16_t buttonPins[N0_OF_BUTTONS] = {
 };
 
 #define DURATION_FOR_AUTO_INCREASING 100
+#define AUTO_INCREASE_PERIOD 20
+
 #define BUTTON_IS_PRESSED GPIO_PIN_RESET
 #define BUTTON_IS_RELEASED GPIO_PIN_SET
 
@@ -28,19 +30,22 @@ static GPIO_PinState debounceButtonBuffer2[N0_OF_BUTTONS] = {GPIO_PIN_SET, GPIO_
 
 static uint8_t flagForButtonPress1s[N0_OF_BUTTONS];
 static uint16_t counterForButtonPress1s[N0_OF_BUTTONS];
-static volatile int number = 0;
+static uint16_t counterAutoIncrease[N0_OF_BUTTONS];
+
+static volatile int number = 1;
 static int mode = 0;
 static volatile uint8_t buttonPressEvents[N0_OF_BUTTONS];
+static volatile uint8_t buttonHoldAutoEvents[N0_OF_BUTTONS];
 
 int getNumber(void) {
     return number;
 }
 
-void clearNumber(void) {
-    number = 0;
+void clearNumber(void){
+    number = 1;
 }
 
-int getMode(void) {
+int getMode(void){
     return mode;
 }
 
@@ -60,29 +65,38 @@ void button_reading(void) {
         if (buttonBuffer[i] == BUTTON_IS_PRESSED) {
             if (counterForButtonPress1s[i] < DURATION_FOR_AUTO_INCREASING) {
                 counterForButtonPress1s[i]++;
-                HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, GPIO_PIN_SET);
+                HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, SET);
             } else {
                 flagForButtonPress1s[i] = 1;
+                counterAutoIncrease[i]++;
+
+                if (counterAutoIncrease[i] >= AUTO_INCREASE_PERIOD) {
+                    counterAutoIncrease[i] = 0;
+                    buttonHoldAutoEvents[i] = 1;
+                }
             }
         } else {
             counterForButtonPress1s[i] = 0;
+            counterAutoIncrease[i] = 0;
             flagForButtonPress1s[i] = 0;
-            HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, GPIO_PIN_RESET);
+            buttonHoldAutoEvents[i] = 0;
+            HAL_GPIO_WritePin(LED_1_GPIO_Port, LED_1_Pin, RESET);
         }
     }
 }
 
-unsigned char is_button_pressed(uint8_t index) {
-    if (index >= N0_OF_BUTTONS) return 0;
+unsigned char is_button_pressed(uint8_t index){
+    if(index >= N0_OF_BUTTONS) return 0;
     return (buttonBuffer[index] == BUTTON_IS_PRESSED);
 }
 
-unsigned char is_button_pressed_1s(unsigned char index) {
-    if (index >= N0_OF_BUTTONS) return 0;
+unsigned char is_button_pressed_1s(unsigned char index){
+    if(index >= N0_OF_BUTTONS) return 0xff;
     return (flagForButtonPress1s[index] == 1);
 }
 
-unsigned char consume_button_press(unsigned char index) {
+unsigned char consume_button_press(unsigned char index)
+{
     if (index >= N0_OF_BUTTONS) return 0;
     uint32_t primask = __get_PRIMASK();
     __disable_irq();
@@ -90,6 +104,17 @@ unsigned char consume_button_press(unsigned char index) {
     buttonPressEvents[index] = 0;
     __set_PRIMASK(primask);
     return pressed;
+}
+
+static unsigned char consume_button_hold_auto(unsigned char index)
+{
+    if (index >= N0_OF_BUTTONS) return 0;
+    uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    uint8_t autoEvent = buttonHoldAutoEvents[index];
+    buttonHoldAutoEvents[index] = 0;
+    __set_PRIMASK(primask);
+    return autoEvent;
 }
 
 void process_input_buttons(void)
@@ -105,28 +130,64 @@ void process_input_buttons(void)
         else if (mode == 4) number = green_dur;
     }
 
-    if (mode != 0) consume_button_press(1);
-    int increase = consume_button_press(2);
-    int decrease = consume_button_press(3);
-
-    if (mode >= 2 && mode <= 4 && (increase || decrease))
+    if (mode != 0)
     {
-        int minimum = (mode == 2) ? (yellow_dur + 1) : 1;
-        int maximum = (mode == 3) ? (red_dur - 1) : 99;
-        int value = number + increase - decrease;
-        if (value < minimum) value = minimum;
-        if (value > maximum) value = maximum;
-        number = value;
+        if (mode >= 2 && mode <= 4)
+        {
+            if (consume_button_press(1))
+            {
+                number++;
+                if (number > 99) number = 1;
+            }
 
-        if (mode == 2) {
-            red_dur = value;
-            green_dur = red_dur - yellow_dur;
-        } else if (mode == 3) {
-            yellow_dur = value;
-            green_dur = red_dur - yellow_dur;
-        } else if (mode == 4) {
-            green_dur = value;
-            red_dur = green_dur + yellow_dur;
+            consume_button_press(3);
+            if (consume_button_hold_auto(3))
+            {
+                number++;
+                if (number > 99) number = 1;
+            }
+
+            if (consume_button_press(2))
+            {
+                if (mode == 2) {
+                    red_dur = number;
+                    if (red_dur <= yellow_dur) yellow_dur = 1;
+                    green_dur = red_dur - yellow_dur;
+                    if (green_dur < 1) {
+                        green_dur = 1;
+                        red_dur = green_dur + yellow_dur;
+                    }
+                }
+                else if (mode == 3) {
+                    yellow_dur = number;
+                    if (green_dur + yellow_dur > 99) {
+                        green_dur = 99 - yellow_dur;
+                    }
+                    red_dur = green_dur + yellow_dur;
+                }
+                else if (mode == 4) {
+                    green_dur = number;
+                    if (green_dur + yellow_dur > 99) {
+                        yellow_dur = 99 - green_dur;
+                        if (yellow_dur < 1) {
+                            yellow_dur = 1;
+                            green_dur = 98;
+                        }
+                    }
+                    red_dur = green_dur + yellow_dur;
+                }
+            }
         }
+        else
+        {
+            consume_button_press(1);
+            consume_button_press(2);
+            consume_button_press(3);
+        }
+    }
+    else
+    {
+        consume_button_press(2);
+        consume_button_press(3);
     }
 }

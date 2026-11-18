@@ -1,0 +1,9 @@
+input_reading.c:40:5:getNumber	4	static
+input_reading.c:44:6:clearNumber	4	static
+input_reading.c:48:5:getMode	4	static
+input_reading.c:52:6:button_reading	16	static
+input_reading.c:88:15:is_button_pressed	16	static
+input_reading.c:93:15:is_button_pressed_1s	16	static
+input_reading.c:98:15:consume_button_press	32	static,ignoring_inline_asm
+input_reading.c:109:22:consume_button_hold_auto	32	static,ignoring_inline_asm
+input_reading.c:120:6:process_input_buttons	8	static

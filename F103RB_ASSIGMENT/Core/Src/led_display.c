@@ -15,7 +15,6 @@ int green_dur = 3;
 
 int led_buffer[4] = {0, 5, 0, 3};
 
-/* ================= DRIVER LCD I2C (TÍCH HỢP SẴN) ================= */
 #define SLAVE_ADDRESS_LCD (0x27 << 1)
 
 static void lcd_send_cmd(char cmd)
@@ -24,10 +23,10 @@ static void lcd_send_cmd(char cmd)
     uint8_t data_t[4];
     data_u = (cmd & 0xf0);
     data_l = ((cmd << 4) & 0xf0);
-    data_t[0] = data_u | 0x0C;  // en=1, rs=0
-    data_t[1] = data_u | 0x08;  // en=0, rs=0
-    data_t[2] = data_l | 0x0C;  // en=1, rs=0
-    data_t[3] = data_l | 0x08;  // en=0, rs=0
+    data_t[0] = data_u | 0x0C;
+    data_t[1] = data_u | 0x08;
+    data_t[2] = data_l | 0x0C;
+    data_t[3] = data_l | 0x08;
     HAL_I2C_Master_Transmit(&hi2c1, SLAVE_ADDRESS_LCD, (uint8_t *)data_t, 4, 10);
 }
 
@@ -37,10 +36,10 @@ static void lcd_send_data(char data)
     uint8_t data_t[4];
     data_u = (data & 0xf0);
     data_l = ((data << 4) & 0xf0);
-    data_t[0] = data_u | 0x0D;  // en=1, rs=1
-    data_t[1] = data_u | 0x09;  // en=0, rs=1
-    data_t[2] = data_l | 0x0D;  // en=1, rs=1
-    data_t[3] = data_l | 0x09;  // en=0, rs=1
+    data_t[0] = data_u | 0x0D;
+    data_t[1] = data_u | 0x09;
+    data_t[2] = data_l | 0x0D;
+    data_t[3] = data_l | 0x09;
     HAL_I2C_Master_Transmit(&hi2c1, SLAVE_ADDRESS_LCD, (uint8_t *)data_t, 4, 10);
 }
 
@@ -53,18 +52,18 @@ void lcd_init(void)
     HAL_Delay(1);
     lcd_send_cmd(0x30);
     HAL_Delay(10);
-    lcd_send_cmd(0x20); // Chế độ 4-bit
+    lcd_send_cmd(0x20);
     HAL_Delay(10);
 
-    lcd_send_cmd(0x28); // 2 dòng, font 5x8
+    lcd_send_cmd(0x28);
     HAL_Delay(1);
-    lcd_send_cmd(0x08); // Tắt hiển thị
+    lcd_send_cmd(0x08);
     HAL_Delay(1);
-    lcd_send_cmd(0x01); // Xóa màn hình
+    lcd_send_cmd(0x01);
     HAL_Delay(2);
-    lcd_send_cmd(0x06); // Tự động dịch con trỏ
+    lcd_send_cmd(0x06);
     HAL_Delay(1);
-    lcd_send_cmd(0x0C); // Bật hiển thị, tắt con trỏ
+    lcd_send_cmd(0x0C);
 }
 
 static void lcd_goto_XY(int row, int col)
@@ -78,7 +77,6 @@ static void lcd_send_string(char *str)
     while (*str) lcd_send_data(*str++);
 }
 
-/* ================= CẬP NHẬT HIỂN THỊ ĐẾM SỐ ================= */
 void updateLEDBuffer(int seg7counter, int another_seg7counter)
 {
     led_buffer[0] = seg7counter / 10;
@@ -94,11 +92,30 @@ void scan7SEG(void)
         setTimer0(250);
         char line1[17];
         char line2[17];
-        int val1 = led_buffer[0] * 10 + led_buffer[1];
-        int val2 = led_buffer[2] * 10 + led_buffer[3];
+        int currentMode = getMode();
 
-        snprintf(line1, sizeof(line1), "MODE: %d         ", getMode());
-        snprintf(line2, sizeof(line2), "T1:%02d   T2:%02d   ", val1, val2);
+        if (currentMode == 0) {
+            snprintf(line1, sizeof(line1), "MODE 0: MANUAL  ");
+            snprintf(line2, sizeof(line2), "BTN2: NEXT PHASE");
+        }
+        else if (currentMode == 1) {
+            int t1 = led_buffer[0] * 10 + led_buffer[1];
+            int t2 = led_buffer[2] * 10 + led_buffer[3];
+            snprintf(line1, sizeof(line1), "MODE 1: AUTO RUN");
+            snprintf(line2, sizeof(line2), "T1:%02ds   T2:%02ds ", t1, t2);
+        }
+        else if (currentMode == 2) {
+            snprintf(line1, sizeof(line1), "MODE 2: SET RED ");
+            snprintf(line2, sizeof(line2), "VAL:%02d  SAVED:%02d", getNumber(), red_dur);
+        }
+        else if (currentMode == 3) {
+            snprintf(line1, sizeof(line1), "MODE 3: SET YEL ");
+            snprintf(line2, sizeof(line2), "VAL:%02d  SAVED:%02d", getNumber(), yellow_dur);
+        }
+        else if (currentMode == 4) {
+            snprintf(line1, sizeof(line1), "MODE 4: SET GRN ");
+            snprintf(line2, sizeof(line2), "VAL:%02d  SAVED:%02d", getNumber(), green_dur);
+        }
 
         lcd_goto_XY(0, 0);
         lcd_send_string(line1);
@@ -107,23 +124,18 @@ void scan7SEG(void)
     }
 }
 
-/* ================= ĐIỀU KHIỂN ĐÈN GIAO THÔNG 2-BIT ================= */
 static void setTrafficModule1(uint8_t r, uint8_t y, uint8_t g)
 {
     if (r) {
-        // Đỏ: A = 1, B = 1
         HAL_GPIO_WritePin(GPIOB, Traffic_Light1_A_Pin, GPIO_PIN_SET);
         HAL_GPIO_WritePin(GPIOB, Traffic_Light1_B_Pin, GPIO_PIN_SET);
     } else if (y) {
-        // Vàng: A = 1, B = 0
         HAL_GPIO_WritePin(GPIOB, Traffic_Light1_A_Pin, GPIO_PIN_SET);
         HAL_GPIO_WritePin(GPIOB, Traffic_Light1_B_Pin, GPIO_PIN_RESET);
     } else if (g) {
-        // Xanh: A = 0, B = 1
         HAL_GPIO_WritePin(GPIOB, Traffic_Light1_A_Pin, GPIO_PIN_RESET);
         HAL_GPIO_WritePin(GPIOB, Traffic_Light1_B_Pin, GPIO_PIN_SET);
     } else {
-        // Tắt: A = 0, B = 0
         HAL_GPIO_WritePin(GPIOB, Traffic_Light1_A_Pin, GPIO_PIN_RESET);
         HAL_GPIO_WritePin(GPIOB, Traffic_Light1_B_Pin, GPIO_PIN_RESET);
     }
@@ -189,8 +201,6 @@ void resetTrafficFSM(void)
 
 void displayManualMode(void)
 {
-    updateLEDBuffer(0, 0);
-
     if (consume_button_press(1))
     {
         switch (trafficPhase)

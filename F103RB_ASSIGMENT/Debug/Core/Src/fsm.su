@@ -1,0 +1,3 @@
+fsm.c:22:13:changeState	16	static
+fsm.c:28:6:fsm_init	4	static
+fsm.c:34:6:fsm_run	16	static
