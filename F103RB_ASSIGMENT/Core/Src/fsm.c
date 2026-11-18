@@ -1,4 +1,3 @@
-
 #include "main.h"
 #include "fsm.h"
 #include "led_display.h"

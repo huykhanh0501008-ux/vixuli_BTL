@@ -6,7 +6,6 @@
 
 extern I2C_HandleTypeDef hi2c1;
 
-/* Khởi tạo đầy đủ các biến toàn cục */
 int red_state = 1, yellow_state = 0, green_state = 0;
 int other_red_state = 0, other_yellow_state = 0, other_green_state = 1;
 
@@ -17,7 +16,6 @@ int green_dur = 3;
 int led_buffer[4] = {0, 5, 0, 3};
 
 /* ================= DRIVER LCD I2C (TÍCH HỢP SẴN) ================= */
-/* Địa chỉ mặc định của module LCD I2C thường là (0x27 << 1) hoặc (0x21 << 1) */
 #define SLAVE_ADDRESS_LCD (0x27 << 1)
 
 static void lcd_send_cmd(char cmd)
@@ -89,7 +87,6 @@ void updateLEDBuffer(int seg7counter, int another_seg7counter)
     led_buffer[3] = another_seg7counter % 10;
 }
 
-/* Hàm này thay thế quét LED 7 đoạn bằng việc in ra LCD mỗi 250ms */
 void scan7SEG(void)
 {
     if (timer0_flag == 1)
