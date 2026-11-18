@@ -22,6 +22,12 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+/* USER CODE BEGIN Includes */
+#include "timer.h"
+#include "input_reading.h"
+#include "led_display.h"
+#include "fsm.h"
+/* USER CODE END Includes */
 
 /* USER CODE END Includes */
 
@@ -93,6 +99,11 @@ int main(void)
   MX_I2C1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
+  lcd_init();
+  HAL_TIM_Base_Start_IT(&htim2);
+  setTimer0(50);
+  setTimer1(1000);
+  fsm_init();
 
   /* USER CODE END 2 */
 
@@ -101,6 +112,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+	fsm_run();
 
     /* USER CODE BEGIN 3 */
   }
