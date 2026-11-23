@@ -1,0 +1,12 @@
+team_stubs.c:11:6:setTimer	16	static
+team_stubs.c:16:6:clearTimer	16	static
+team_stubs.c:22:6:timer_run	4	static
+team_stubs.c:25:6:button_read	4	static
+team_stubs.c:27:9:isButtonPressed	16	static
+team_stubs.c:33:6:traffic_set	16	static
+team_stubs.c:39:6:fsm_automatic_init	4	static
+team_stubs.c:40:6:fsm_automatic_run	4	static
+team_stubs.c:42:6:fsm_manual_init	4	static
+team_stubs.c:43:6:fsm_manual_run	4	static
+team_stubs.c:45:6:fsm_tuning_init	4	static
+team_stubs.c:46:6:fsm_tuning_run	4	static

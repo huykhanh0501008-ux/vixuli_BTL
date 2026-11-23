@@ -1,0 +1,4 @@
+dht20.c:8:6:dht20_init	16	static
+dht20.c:15:6:dht20_task_update	40	static
+dht20.c:46:7:dht20_get_temp	4	static
+dht20.c:47:7:dht20_get_humi	4	static
