@@ -8,7 +8,8 @@ typedef enum {
     MODE_INIT = 0,
     MODE_AUTO,
     MODE_MANUAL,
-    MODE_TUNING
+    MODE_TUNING,
+	MODE_DHT20
 } SystemMode_t;
 
 

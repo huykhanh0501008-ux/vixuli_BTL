@@ -1,4 +1,9 @@
-dht20.c:8:6:dht20_init	16	static
-dht20.c:15:6:dht20_task_update	40	static
-dht20.c:46:7:dht20_get_temp	4	static
-dht20.c:47:7:dht20_get_humi	4	static
+dht20.c:14:16:dht20_crc8	24	static
+dht20.c:24:13:dht20_error	4	static
+dht20.c:29:16:dht20_read_status	24	static
+dht20.c:37:13:dht20_reset_register	32	static
+dht20.c:47:6:dht20_init	16	static
+dht20.c:62:6:dht20_task_update	40	static
+dht20.c:103:9:dht20_get_temp	4	static
+dht20.c:104:9:dht20_get_humi	4	static
+dht20.c:105:9:dht20_is_valid	4	static

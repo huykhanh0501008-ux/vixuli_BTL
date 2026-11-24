@@ -1,0 +1,8 @@
+fsm_tuning.c:25:13:update_red_time	4	static
+fsm_tuning.c:30:13:tuning_update_light	16	static
+fsm_tuning.c:43:13:tuning_increase	8	static
+fsm_tuning.c:53:13:tuning_decrease	8	static
+fsm_tuning.c:67:6:fsm_tuning_init	8	static
+fsm_tuning.c:84:6:fsm_tuning_run	16	static
+fsm_tuning.c:108:9:fsm_tuning_get_selected	4	static
+fsm_tuning.c:113:5:fsm_tuning_get_value	4	static

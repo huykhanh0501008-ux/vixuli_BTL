@@ -1,0 +1,4 @@
+fsm_manual.c:18:13:manual_update_light	8	static
+fsm_manual.c:45:6:fsm_manual_init	8	static
+fsm_manual.c:52:6:fsm_manual_run	8	static
+fsm_manual.c:79:16:fsm_manual_get_color	16	static

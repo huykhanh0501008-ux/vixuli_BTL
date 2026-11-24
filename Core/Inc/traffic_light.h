@@ -10,6 +10,7 @@ typedef enum {
     GREEN
 } TrafficColor_t;
 
+typedef TrafficColor_t LightColor_t;
 void traffic_set(uint8_t lane, TrafficColor_t color);
 void traffic_light_init(void);
 void traffic_all_off(void);

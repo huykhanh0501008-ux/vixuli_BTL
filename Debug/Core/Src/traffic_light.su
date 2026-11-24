@@ -1,0 +1,4 @@
+traffic_light.c:4:13:traffic_write_bits	16	static
+traffic_light.c:19:6:traffic_set	16	static
+traffic_light.c:40:6:traffic_all_off	8	static
+traffic_light.c:46:6:traffic_light_init	8	static

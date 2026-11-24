@@ -2,6 +2,7 @@
 
 #include "global.h"
 #include "lcd.h"
+#include "dht20.h"
 #include "traffic_light.h"
 
 #include "fsm_automatic.h"
@@ -31,70 +32,62 @@ void display_controller_run(void)
     {
     case MODE_AUTO:
     {
-        LightColor_t c1 =
-            fsm_automatic_get_color(1);
+        LightColor_t c1 = fsm_automatic_get_color(1);
+        LightColor_t c2 = fsm_automatic_get_color(2);
+        uint16_t t1     = fsm_automatic_get_remaining(1);
+        uint16_t t2     = fsm_automatic_get_remaining(2);
 
-        LightColor_t c2 =
-            fsm_automatic_get_color(2);
-
-        uint16_t t1 =
-            fsm_automatic_get_remaining(1);
-
-        uint16_t t2 =
-            fsm_automatic_get_remaining(2);
-
-        snprintf(line1, sizeof(line1),
-                 "AUTO R1:%c R2:%c",
-                 color_char(c1),
-                 color_char(c2));
-
-        snprintf(line2, sizeof(line2),
-                 "T1:%02us T2:%02us",
-                 (unsigned)t1,
-                 (unsigned)t2);
+        snprintf(line1, sizeof(line1), "AUTO R1:%c R2:%c", color_char(c1), color_char(c2));
+        snprintf(line2, sizeof(line2), "T1:%02us T2:%02us", (unsigned)t1, (unsigned)t2);
         break;
     }
 
     case MODE_MANUAL:
     {
-        LightColor_t c1 =
-            fsm_manual_get_color(1);
+        LightColor_t c1 = fsm_manual_get_color(1);
+        LightColor_t c2 = fsm_manual_get_color(2);
 
-        LightColor_t c2 =
-            fsm_manual_get_color(2);
-
-        snprintf(line1, sizeof(line1),
-                 "MANUAL R1:%c R2:%c",
-                 color_char(c1),
-                 color_char(c2));
-
-        snprintf(line2, sizeof(line2),
-                 "BTN2: NEXT PHASE");
+        snprintf(line1, sizeof(line1), "MANUAL R1:%c R2:%c", color_char(c1), color_char(c2));
+        snprintf(line2, sizeof(line2), "BTN2: NEXT PHASE");
         break;
     }
 
     case MODE_TUNING:
     {
-        uint8_t selected =
-            fsm_tuning_get_selected();
+        uint8_t selected = fsm_tuning_get_selected();
+        int value        = fsm_tuning_get_value();
 
-        int value =
-            fsm_tuning_get_value();
+        snprintf(line1, sizeof(line1), "TUNING: %s", selected == 0 ? "GREEN" : "AMBER");
+        snprintf(line2, sizeof(line2), "VAL:%02d  RED:%02d", value, time_red);
+        break;
+    }
 
-        snprintf(line1, sizeof(line1),
-                 "TUNING: %s",
-                 selected == 0 ? "GREEN" : "AMBER");
+    case MODE_DHT20:
+    {
+        if (dht20_is_valid())
+        {
+            int t_x10 = (int)(dht20_get_temp() * 10.0f);
+            int h_x10 = (int)(dht20_get_humi() * 10.0f);
 
-        snprintf(line2, sizeof(line2),
-                 "VAL:%02d RED:%02d",
-                 value, time_red);
+            int t_int = t_x10 / 10;
+            int t_dec = (t_x10 < 0 ? -t_x10 : t_x10) % 10;
+            int h_int = h_x10 / 10;
+            int h_dec = (h_x10 < 0 ? -h_x10 : h_x10) % 10;
+
+            snprintf(line1, sizeof(line1), "TEMP: %2d.%d C", t_int, t_dec);
+            snprintf(line2, sizeof(line2), "HUMI: %2d.%d %%", h_int, h_dec);
+        }
+        else
+        {
+            snprintf(line1, sizeof(line1), "DHT20 SENSOR");
+            snprintf(line2, sizeof(line2), "READING / ERR...");
+        }
         break;
     }
 
     default:
-        snprintf(line1, sizeof(line1),
-                 "UNKNOWN MODE");
-        snprintf(line2, sizeof(line2), "");
+        snprintf(line1, sizeof(line1), "UNKNOWN MODE");
+        line2[0] = '\0';
         break;
     }
 

@@ -5,46 +5,64 @@
 
 # Add inputs and outputs from these tool invocations to the build variables 
 C_SRCS += \
-../Core/Src/Scheduler.c \
 ../Core/Src/dht20.c \
+../Core/Src/display_controller.c \
+../Core/Src/fsm_automatic.c \
+../Core/Src/fsm_manual.c \
+../Core/Src/fsm_tuning.c \
 ../Core/Src/global.c \
+../Core/Src/input_reading.c \
 ../Core/Src/lcd.c \
 ../Core/Src/main.c \
 ../Core/Src/mode_controller.c \
+../Core/Src/scheduler.c \
+../Core/Src/software_timer.c \
 ../Core/Src/stm32f1xx_hal_msp.c \
 ../Core/Src/stm32f1xx_it.c \
 ../Core/Src/syscalls.c \
 ../Core/Src/sysmem.c \
 ../Core/Src/system_stm32f1xx.c \
-../Core/Src/team_stubs.c 
+../Core/Src/traffic_light.c 
 
 OBJS += \
-./Core/Src/Scheduler.o \
 ./Core/Src/dht20.o \
+./Core/Src/display_controller.o \
+./Core/Src/fsm_automatic.o \
+./Core/Src/fsm_manual.o \
+./Core/Src/fsm_tuning.o \
 ./Core/Src/global.o \
+./Core/Src/input_reading.o \
 ./Core/Src/lcd.o \
 ./Core/Src/main.o \
 ./Core/Src/mode_controller.o \
+./Core/Src/scheduler.o \
+./Core/Src/software_timer.o \
 ./Core/Src/stm32f1xx_hal_msp.o \
 ./Core/Src/stm32f1xx_it.o \
 ./Core/Src/syscalls.o \
 ./Core/Src/sysmem.o \
 ./Core/Src/system_stm32f1xx.o \
-./Core/Src/team_stubs.o 
+./Core/Src/traffic_light.o 
 
 C_DEPS += \
-./Core/Src/Scheduler.d \
 ./Core/Src/dht20.d \
+./Core/Src/display_controller.d \
+./Core/Src/fsm_automatic.d \
+./Core/Src/fsm_manual.d \
+./Core/Src/fsm_tuning.d \
 ./Core/Src/global.d \
+./Core/Src/input_reading.d \
 ./Core/Src/lcd.d \
 ./Core/Src/main.d \
 ./Core/Src/mode_controller.d \
+./Core/Src/scheduler.d \
+./Core/Src/software_timer.d \
 ./Core/Src/stm32f1xx_hal_msp.d \
 ./Core/Src/stm32f1xx_it.d \
 ./Core/Src/syscalls.d \
 ./Core/Src/sysmem.d \
 ./Core/Src/system_stm32f1xx.d \
-./Core/Src/team_stubs.d 
+./Core/Src/traffic_light.d 
 
 
 # Each subdirectory must supply rules for building sources it contributes

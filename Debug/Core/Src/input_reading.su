@@ -1,0 +1,5 @@
+input_reading.c:36:6:button_read	16	static
+input_reading.c:81:15:is_button_pressed	16	static
+input_reading.c:87:15:is_button_pressed_1s	16	static
+input_reading.c:93:15:consume_button_press	32	static,ignoring_inline_asm
+input_reading.c:104:15:consume_button_hold_auto	32	static,ignoring_inline_asm

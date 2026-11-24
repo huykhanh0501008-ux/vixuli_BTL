@@ -25,8 +25,10 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_tim_ex.h \
  ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h \
- ../Core/Inc/Scheduler.h ../Core/Inc/lcd.h ../Core/Inc/main.h \
- ../Core/Inc/dht20.h
+ ../Core/Inc/scheduler.h ../Core/Inc/lcd.h ../Core/Inc/main.h \
+ ../Core/Inc/dht20.h ../Core/Inc/global.h ../Core/Inc/traffic_light.h \
+ ../Core/Inc/mode_controller.h ../Core/Inc/display_controller.h \
+ ../Core/Inc/input_reading.h ../Core/Inc/software_timer.h
 
 ../Core/Inc/main.h:
 
@@ -82,10 +84,22 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 
 ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:
 
-../Core/Inc/Scheduler.h:
+../Core/Inc/scheduler.h:
 
 ../Core/Inc/lcd.h:
 
 ../Core/Inc/main.h:
 
 ../Core/Inc/dht20.h:
+
+../Core/Inc/global.h:
+
+../Core/Inc/traffic_light.h:
+
+../Core/Inc/mode_controller.h:
+
+../Core/Inc/display_controller.h:
+
+../Core/Inc/input_reading.h:
+
+../Core/Inc/software_timer.h:

@@ -1,0 +1,2 @@
+display_controller.c:15:13:color_char	16	static
+display_controller.c:26:6:display_controller_run	104	static
