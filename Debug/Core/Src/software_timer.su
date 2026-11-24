@@ -1,0 +1,4 @@
+software_timer.c:6:6:setTimer	24	static
+software_timer.c:24:6:clearTimer	16	static
+software_timer.c:32:10:getTimerRemainingMs	16	static
+software_timer.c:38:6:timer_run	16	static

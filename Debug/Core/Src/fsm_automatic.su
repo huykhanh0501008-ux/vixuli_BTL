@@ -1,0 +1,6 @@
+fsm_automatic.c:18:17:valid_time	16	static
+fsm_automatic.c:25:13:automatic_enter_state	16	static
+fsm_automatic.c:60:6:fsm_automatic_init	8	static
+fsm_automatic.c:66:6:fsm_automatic_run	8	static
+fsm_automatic.c:98:16:fsm_automatic_get_color	16	static
+fsm_automatic.c:125:10:fsm_automatic_get_remaining	32	static
