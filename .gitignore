@@ -66,13 +66,3 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
-
-# STM32CubeIDE build output
-Debug/
-Release/
-.metadata/
-*.elf
-*.map
-*.list
-*.su
-

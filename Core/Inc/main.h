@@ -58,51 +58,36 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define BUTTON_3_Pin GPIO_PIN_3
-#define BUTTON_3_GPIO_Port GPIOA
-#define BUTTON_2_Pin GPIO_PIN_4
-#define BUTTON_2_GPIO_Port GPIOA
-#define BUTTON_1_Pin GPIO_PIN_5
-#define BUTTON_1_GPIO_Port GPIOA
-#define en0_Pin GPIO_PIN_6
-#define en0_GPIO_Port GPIOA
-#define en1_Pin GPIO_PIN_7
-#define en1_GPIO_Port GPIOA
-#define a_Pin GPIO_PIN_0
-#define a_GPIO_Port GPIOB
-#define b_Pin GPIO_PIN_1
-#define b_GPIO_Port GPIOB
-#define c_Pin GPIO_PIN_2
-#define c_GPIO_Port GPIOB
-#define en2_Pin GPIO_PIN_8
-#define en2_GPIO_Port GPIOA
-#define en3_Pin GPIO_PIN_9
-#define en3_GPIO_Port GPIOA
-#define red_Pin GPIO_PIN_10
-#define red_GPIO_Port GPIOA
-#define yellow_Pin GPIO_PIN_11
-#define yellow_GPIO_Port GPIOA
-#define green_Pin GPIO_PIN_12
-#define green_GPIO_Port GPIOA
-#define other_red_Pin GPIO_PIN_13
-#define other_red_GPIO_Port GPIOA
-#define other_yellow_Pin GPIO_PIN_14
-#define other_yellow_GPIO_Port GPIOA
-#define other_green_Pin GPIO_PIN_15
-#define other_green_GPIO_Port GPIOA
-#define d_Pin GPIO_PIN_3
-#define d_GPIO_Port GPIOB
-#define e_Pin GPIO_PIN_4
-#define e_GPIO_Port GPIOB
-#define f_Pin GPIO_PIN_5
-#define f_GPIO_Port GPIOB
-#define g_Pin GPIO_PIN_6
-#define g_GPIO_Port GPIOB
-#define TEST_LED_Pin GPIO_PIN_7
-#define TEST_LED_GPIO_Port GPIOB
+#define B1_Pin GPIO_PIN_13
+#define B1_GPIO_Port GPIOC
+#define B1_EXTI_IRQn EXTI15_10_IRQn
+#define USART_TX_Pin GPIO_PIN_2
+#define USART_TX_GPIO_Port GPIOA
+#define USART_RX_Pin GPIO_PIN_3
+#define USART_RX_GPIO_Port GPIOA
+#define LD2_Pin GPIO_PIN_5
+#define LD2_GPIO_Port GPIOA
+#define TL2_B_Pin GPIO_PIN_10
+#define TL2_B_GPIO_Port GPIOB
+#define BTN_3_Pin GPIO_PIN_7
+#define BTN_3_GPIO_Port GPIOC
+#define BTN_1_Pin GPIO_PIN_8
+#define BTN_1_GPIO_Port GPIOA
+#define BTN_2_Pin GPIO_PIN_9
+#define BTN_2_GPIO_Port GPIOA
+#define TMS_Pin GPIO_PIN_13
+#define TMS_GPIO_Port GPIOA
+#define TCK_Pin GPIO_PIN_14
+#define TCK_GPIO_Port GPIOA
+#define TL1_A_Pin GPIO_PIN_3
+#define TL1_A_GPIO_Port GPIOB
+#define TL2_A_Pin GPIO_PIN_4
+#define TL2_A_GPIO_Port GPIOB
+#define TL1_B_Pin GPIO_PIN_5
+#define TL1_B_GPIO_Port GPIOB
+#define BTN_4_Pin GPIO_PIN_6
+#define BTN_4_GPIO_Port GPIOB
 /* USER CODE BEGIN Private defines */
-#define BUTTON_4_Pin GPIO_PIN_2
-#define BUTTON_4_GPIO_Port GPIOA
 
 /* USER CODE END Private defines */
 
