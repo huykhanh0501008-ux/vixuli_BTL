@@ -25,11 +25,11 @@ void traffic_set(uint8_t road, LightColor_t color)
     case RED:
         traffic_write_bits(road, GPIO_PIN_SET, GPIO_PIN_SET);     // 11
         break;
-    case AMBER:
-        traffic_write_bits(road, GPIO_PIN_RESET, GPIO_PIN_SET);   // 01
-        break;
     case GREEN:
         traffic_write_bits(road, GPIO_PIN_SET, GPIO_PIN_RESET);   // 10
+        break;
+    case AMBER:
+        traffic_write_bits(road, GPIO_PIN_RESET, GPIO_PIN_SET);   // 01
         break;
     default: // Tắt
         traffic_write_bits(road, GPIO_PIN_RESET, GPIO_PIN_RESET); // 00

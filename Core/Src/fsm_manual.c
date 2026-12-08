@@ -76,7 +76,7 @@ void fsm_manual_run(void)
     manual_update_light();
 }
 
-LightColor_t fsm_manual_get_color(uint8_t road)
+TrafficColor_t fsm_manual_get_color(uint8_t road)
 {
     if (road == 1)
     {
