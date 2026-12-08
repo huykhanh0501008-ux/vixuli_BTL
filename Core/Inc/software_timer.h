@@ -7,8 +7,6 @@
 #define TIMER_TICK_MS       10
 
 #define TIMER_AUTO_PHASE    0
-#define TIMER_TUNING_BLINK  1
-#define TIMER_DHT_LIGHT     2
 
 extern int timer_flag[MAX_TIMERS];
 

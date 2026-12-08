@@ -55,36 +55,11 @@ void display_controller_run(void)
     case MODE_TUNING:
     {
         uint8_t selected = fsm_tuning_get_selected();
-        int value = fsm_tuning_get_value();
+        int value        = fsm_tuning_get_value();
+        int red_time     = fsm_tuning_get_red_time();
 
-        const char *color_name;
-
-        switch (selected)
-        {
-            case 0:
-                color_name = "GREEN";
-                break;
-
-            case 1:
-                color_name = "AMBER";
-                break;
-
-            case 2:
-                color_name = "RED";
-                break;
-
-            default:
-                color_name = "UNKNOWN";
-                break;
-        }
-
-        snprintf(line1, sizeof(line1),
-                 "TUNING: %s", color_name);
-
-        snprintf(line2, sizeof(line2),
-                 "R:%02d G:%02d Y:%02d",
-                 time_red, time_green, time_amber);
-
+        snprintf(line1, sizeof(line1), "TUNING: %s", selected == 0 ? "GREEN" : "AMBER");
+        snprintf(line2, sizeof(line2), "VAL:%02d  RED:%02d", value, red_time);
         break;
     }
 

@@ -4,9 +4,8 @@
 #include "main.h"
 #include <stdint.h>
 
-#define LCD_I2C_ADDR (0x21U << 1)
-#define LCD_COLS     16
-#define LCD_ROWS     2
+#define LCD_I2C_ADDR    (0x21U << 1)
+#define LCD_COLS        16
 
 void lcd_init(I2C_HandleTypeDef *hi2c);
 void lcd_clear(void);

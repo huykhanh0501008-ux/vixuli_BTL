@@ -6,6 +6,6 @@
 
 void           fsm_manual_init(void);
 void           fsm_manual_run(void);
-LightColor_t fsm_manual_get_color(uint8_t road);
+TrafficColor_t fsm_manual_get_color(uint8_t road);
 
 #endif /* INC_FSM_MANUAL_H_ */

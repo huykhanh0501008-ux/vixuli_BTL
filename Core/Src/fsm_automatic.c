@@ -95,7 +95,7 @@ void fsm_automatic_run(void)
     }
 }
 
-LightColor_t fsm_automatic_get_color(uint8_t road)
+TrafficColor_t fsm_automatic_get_color(uint8_t road)
 {
     if (road == 1)
     {
